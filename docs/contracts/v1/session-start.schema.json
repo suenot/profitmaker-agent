@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentSessionStart",
+  "$defs": {
+    "AgentSessionStart": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "default": "claude",
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex"
+          ],
+          "description": "claude: Claude Code. codex: Codex CLI."
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "additionalProperties": false,
+      "description": "Input of POST /api/v1/sessions and POST /api/v1/sessions/ensure."
+    }
+  }
+}

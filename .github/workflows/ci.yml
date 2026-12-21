@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        # macOS runs the Seatbelt test, Linux the path without it.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Types
+        run: bun run typecheck
+
+      - name: Contracts match the code
+        run: bun run contracts:check
+
+      - name: Tests
+        run: bun test
+
+      - name: Installer
+        run: |
+          bash -n deploy/local/run-agent.sh
+          bash deploy/local/install.sh --dry-run

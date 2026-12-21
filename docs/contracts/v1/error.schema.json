@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentError",
+  "$defs": {
+    "AgentError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "BAD_HOST",
+                "BAD_ORIGIN",
+                "UNAUTHORIZED",
+                "NOT_FOUND",
+                "BAD_INPUT",
+                "TOO_LARGE",
+                "TOO_MANY_SESSIONS",
+                "PRESET_UNAVAILABLE",
+                "PRESET_DISABLED",
+                "TERMINAL_UNREACHABLE",
+                "LAUNCH_FAILED",
+                "INTERNAL"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false,
+      "description": "Every refusal has this shape."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentTerminalClientFrame",
+  "$defs": {
+    "AgentTerminalClientFrame": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "auth"
+            },
+            "ticket": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "ticket"
+          ],
+          "additionalProperties": false,
+          "description": "First frame, within 2 seconds."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "resize"
+            },
+            "cols": {
+              "type": "number"
+            },
+            "rows": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "cols",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "input"
+            },
+            "data": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "data"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

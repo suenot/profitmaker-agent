@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentSessionStarted",
+  "$defs": {
+    "AgentSessionStarted": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/AgentSession"
+        },
+        "created": {
+          "type": "boolean",
+          "description": "False when ensure found a live session."
+        }
+      },
+      "required": [
+        "session",
+        "created"
+      ],
+      "additionalProperties": false
+    },
+    "AgentSession": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "preset": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex"
+          ],
+          "description": "claude: Claude Code. codex: Codex CLI."
+        },
+        "created_ts_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "alive": {
+          "type": "boolean",
+          "description": "The CLI still runs. A finished session keeps its screen until its place is needed."
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "viewers": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "1 while a page shows the session."
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "accounts": {
+          "type": "boolean"
+        },
+        "token_expires_ts_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "connected": {
+          "description": "Whether the terminal server still takes the session's token. False after the server restarted or the token ended: start a new session. Null: finished, or the server does not answer.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "preset",
+        "created_ts_us",
+        "alive",
+        "exit_code",
+        "viewers",
+        "access",
+        "accounts",
+        "token_expires_ts_us",
+        "connected"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

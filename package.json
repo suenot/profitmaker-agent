@@ -1,0 +1,32 @@
+{
+  "name": "profitmaker-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the owner's own Claude Code or Codex next to a local Profitmaker terminal: a loopback host for agent sessions that read the market and propose orders, never place them.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/suenot/profitmaker-agent"
+  },
+  "bin": {
+    "profitmaker-agent": "src/main.ts"
+  },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p .",
+    "contracts": "bun scripts/contracts.ts",
+    "contracts:check": "bun scripts/contracts.ts --check"
+  },
+  "engines": {
+    "bun": ">=1.3.5"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.5",
+    "typescript": "^5.9.0"
+  }
+}

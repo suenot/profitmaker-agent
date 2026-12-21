@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentTerminalServerFrame",
+  "$defs": {
+    "AgentTerminalServerFrame": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "ready"
+            },
+            "session_id": {
+              "type": "string"
+            },
+            "preset": {
+              "type": "string",
+              "enum": [
+                "claude",
+                "codex"
+              ],
+              "description": "claude: Claude Code. codex: Codex CLI."
+            },
+            "alive": {
+              "type": "boolean"
+            },
+            "exit_code": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "session_id",
+            "preset",
+            "alive",
+            "exit_code"
+          ],
+          "additionalProperties": false,
+          "description": "Sent after the replay of the screen."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "exit"
+            },
+            "code": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "op",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

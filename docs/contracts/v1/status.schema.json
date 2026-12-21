@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentStatus",
+  "$defs": {
+    "AgentStatus": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "claude",
+                  "codex"
+                ],
+                "description": "claude: Claude Code. codex: Codex CLI."
+              },
+              "label": {
+                "type": "string"
+              },
+              "available": {
+                "type": "boolean",
+                "description": "The CLI is installed."
+              },
+              "enabled": {
+                "type": "boolean",
+                "description": "The policy allows it."
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "available",
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "policy": {
+          "$ref": "#/$defs/AgentPolicy"
+        },
+        "max_sessions": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AgentSession"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "presets",
+        "policy",
+        "max_sessions",
+        "sessions"
+      ],
+      "additionalProperties": false,
+      "description": "GET /api/v1/status."
+    },
+    "AgentPolicy": {
+      "type": "object",
+      "properties": {
+        "presets": {
+          "type": "object",
+          "properties": {
+            "claude": {
+              "type": "boolean"
+            },
+            "codex": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "claude",
+            "codex"
+          ],
+          "additionalProperties": false,
+          "description": "Which agents may start a session."
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write"
+          ],
+          "description": "read: look at the market and the terminal. write: also change the terminal and propose orders. Neither places orders."
+        },
+        "accounts": {
+          "type": "boolean",
+          "description": "Also read the local exchange accounts: list, balances, orders, positions. Never their keys."
+        },
+        "ttl_s": {
+          "type": "integer",
+          "minimum": 3600,
+          "maximum": 604800,
+          "description": "Life of a session's token, in seconds."
+        }
+      },
+      "required": [
+        "presets",
+        "access",
+        "accounts",
+        "ttl_s"
+      ],
+      "additionalProperties": false,
+      "description": "The owner's rules for agent sessions. GET and PUT /api/v1/policy; kept in agent/policy.json."
+    },
+    "AgentSession": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "preset": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex"
+          ],
+          "description": "claude: Claude Code. codex: Codex CLI."
+        },
+        "created_ts_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "alive": {
+          "type": "boolean",
+          "description": "The CLI still runs. A finished session keeps its screen until its place is needed."
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "viewers": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "1 while a page shows the session."
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "accounts": {
+          "type": "boolean"
+        },
+        "token_expires_ts_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "connected": {
+          "description": "Whether the terminal server still takes the session's token. False after the server restarted or the token ended: start a new session. Null: finished, or the server does not answer.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "preset",
+        "created_ts_us",
+        "alive",
+        "exit_code",
+        "viewers",
+        "access",
+        "accounts",
+        "token_expires_ts_us",
+        "connected"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

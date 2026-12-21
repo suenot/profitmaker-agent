@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/AgentPolicy",
+  "$defs": {
+    "AgentPolicy": {
+      "type": "object",
+      "properties": {
+        "presets": {
+          "type": "object",
+          "properties": {
+            "claude": {
+              "type": "boolean"
+            },
+            "codex": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "claude",
+            "codex"
+          ],
+          "additionalProperties": false,
+          "description": "Which agents may start a session."
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write"
+          ],
+          "description": "read: look at the market and the terminal. write: also change the terminal and propose orders. Neither places orders."
+        },
+        "accounts": {
+          "type": "boolean",
+          "description": "Also read the local exchange accounts: list, balances, orders, positions. Never their keys."
+        },
+        "ttl_s": {
+          "type": "integer",
+          "minimum": 3600,
+          "maximum": 604800,
+          "description": "Life of a session's token, in seconds."
+        }
+      },
+      "required": [
+        "presets",
+        "access",
+        "accounts",
+        "ttl_s"
+      ],
+      "additionalProperties": false,
+      "description": "The owner's rules for agent sessions. GET and PUT /api/v1/policy; kept in agent/policy.json."
+    }
+  }
+}
