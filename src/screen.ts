@@ -11,6 +11,17 @@ export function clean(value: unknown, max: number): string {
 
 type Part = Record<string, unknown> | null | undefined;
 
+/** The visible candles, "2026-12-10 05:00 to 2026-12-18 12:00 UTC"; null when the terminal does not say. */
+function span(range: unknown): string | null {
+  const { from_ts_us: from, to_ts_us: to } = (range ?? {}) as Record<string, unknown>;
+  const minute = (us: unknown) => {
+    const at = new Date(typeof us === 'number' ? us / 1000 : NaN);
+    return Number.isNaN(at.getTime()) ? null : at.toISOString().slice(0, 16).replace('T', ' ');
+  };
+  const [a, b] = [minute(from), minute(to)];
+  return a && b ? `${a} to ${b} UTC` : null;
+}
+
 /** `data` is what the terminal's ui.getFocus answers. */
 export function screenLine(data: { dashboard?: Part; widget?: Part; group?: Part; chart?: Part } | null | undefined): string | null {
   if (!data?.dashboard && !data?.widget) return null;
@@ -23,6 +34,9 @@ export function screenLine(data: { dashboard?: Part; widget?: Part; group?: Part
     const market = [g.exchange, g.market, g.symbol].filter(Boolean).map((v) => clean(v, 40)).join(' ');
     parts.push(`group ${quoted(g.name, 40)}${market ? `: ${market}` : ''}`);
   }
-  if (data.chart?.timeframe) parts.push(`chart ${clean(data.chart.timeframe, 10)}`);
+  if (data.chart?.timeframe) {
+    const shown = span(data.chart.range);
+    parts.push(`chart ${clean(data.chart.timeframe, 10)}${shown ? ` showing ${shown}` : ''}`);
+  }
   return `[Profitmaker screen] ${parts.join(', ')}.`;
 }
