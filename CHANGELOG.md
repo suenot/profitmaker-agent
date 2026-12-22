@@ -6,6 +6,16 @@ The format follows Keep a Changelog and versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+For the agent column of Profitmaker 3.62.0 (suenot/profitmaker#310).
+
+### Added
+- **The dates on the chart.** The line Claude Code gets with each prompt names the span of candles the owner sees (`chart 1h showing 2026-12-10 05:00 to 2026-12-18 12:00 UTC`), so "this drop" can be found without a question.
+
+### Changed
+- The README says where the session shows: the column in the terminal page, which needs Profitmaker 3.62.0.
+
 ## [0.1.0] - 2026-12-22
 
 First version. Needs a local install of Profitmaker 3.60.0 or newer (suenot/profitmaker#309).

@@ -4,14 +4,14 @@ Runs your own Claude Code or Codex next to a local [Profitmaker](https://github.
 
 It is a small server on 127.0.0.1. It finds the CLIs you already have and starts them in a terminal, on your own subscription. Nothing here calls a model or needs a model API key.
 
-The agent column in the terminal page is being built in [suenot/profitmaker#310](https://github.com/suenot/profitmaker/issues/310). Until it ships, the host runs, but the page has nowhere to show a session.
+The session shows in a column at the right edge of the terminal page: press the robot button in its header, or Ctrl+`. The column needs Profitmaker 3.62.0 or newer.
 
 ## What an agent can do
 
 | | |
 |---|---|
 | Read prices, candles, order books, trades, futures figures | yes |
-| See the active dashboard, widget and instrument | yes |
+| See the active dashboard, widget, instrument and the dates on the chart | yes |
 | Change dashboards, widgets and groups | yes, unless access is `read` |
 | Propose an order | yes, unless access is `read` |
 | Read your exchange accounts: balances, orders, positions | only if you allow it |
@@ -20,7 +20,7 @@ The agent column in the terminal page is being built in [suenot/profitmaker#310]
 
 ## Install
 
-You need macOS, [Bun](https://bun.sh) 1.3.5 or newer, Claude Code or Codex already signed in, and Profitmaker 3.60.0 or newer [installed on this computer](https://github.com/suenot/profitmaker/blob/master/deploy/local/README.md).
+You need macOS, [Bun](https://bun.sh) 1.3.5 or newer, Claude Code or Codex already signed in, and Profitmaker 3.62.0 or newer [installed on this computer](https://github.com/suenot/profitmaker/blob/master/deploy/local/README.md).
 
 ```bash
 git clone https://github.com/suenot/profitmaker-agent.git

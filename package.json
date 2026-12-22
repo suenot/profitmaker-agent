@@ -1,6 +1,6 @@
 {
   "name": "profitmaker-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Runs the owner's own Claude Code or Codex next to a local Profitmaker terminal: a loopback host for agent sessions that read the market and propose orders, never place them.",
